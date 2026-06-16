@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MetaUpgrade" format=3]
+
+[ext_resource type="Texture2D" path="res://icon.svg" id="1_nwlfr"]
+[ext_resource type="Script" path="res://resources/meta_upgrade.gd" id="2_7i555"]
+
+[resource]
+script = ExtResource("2_7i555")
+id = "unlock_magnet"
+name = "Atracción Mística"
+description = "Desbloquea la carta de Imán, que atrae todas las gemas de experiencia en pantalla."
+cost = 40
+icon = ExtResource("1_nwlfr")
+pos = Vector2(800, 480)
+prereqs = Array[String](["unlock_fire"])

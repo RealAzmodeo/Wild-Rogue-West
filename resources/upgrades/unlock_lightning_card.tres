@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MetaUpgrade" format=3]
+
+[ext_resource type="Texture2D" path="res://icon.svg" id="1_dmcmo"]
+[ext_resource type="Script" path="res://resources/meta_upgrade.gd" id="2_m3c8s"]
+
+[resource]
+script = ExtResource("2_m3c8s")
+id = "unlock_lightning_card"
+name = "Ira del Cielo"
+description = "Desbloquea la carta de Rayo, que electrocuta de forma encadenada a los enemigos cercanos."
+cost = 45
+icon = ExtResource("1_dmcmo")
+pos = Vector2(160, 360)
+prereqs = Array[String](["unlock_tank_enemy"])

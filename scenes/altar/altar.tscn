@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c2fwg12twuwfe"]
+
+[ext_resource type="Script" path="res://scenes/altar/altar.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c1tp7pqe622b5" path="res://icon.svg" id="2_icon"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 120.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.0784314, 0.0784314, 0.0784314, 0.588235)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="Altar" type="Node2D" unique_id=804614032]
+script = ExtResource("1_script")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=949553675]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1636215469]
+shape = SubResource("CircleShape2D_1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=458176648]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_icon")
+
+[node name="Label" type="Label" parent="." unique_id=873364108]
+offset_left = -100.0
+offset_top = -45.0
+offset_right = 100.0
+offset_bottom = -25.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.784314)
+theme_override_font_sizes/font_size = 10
+text = "ALTAR DE PODER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=2117488611]
+offset_left = -25.0
+offset_top = -20.0
+offset_right = 25.0
+offset_bottom = -15.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+show_percentage = false

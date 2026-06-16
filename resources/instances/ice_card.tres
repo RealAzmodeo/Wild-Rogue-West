@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://fcc4ah5ss1it"]
+
+[ext_resource type="Script" uid="uid://ds8tfh7amtula" path="res://resources/card.gd" id="1_card"]
+[ext_resource type="PackedScene" path="res://scenes/projectile/ice_projectile.tscn" id="2_proj"]
+
+[resource]
+script = ExtResource("1_card")
+card_name = "Golpe de Hielo"
+element = "Hielo"
+damage = 5.5
+duration = 4.0
+attack_rate = 0.85
+projectile_color = Color(0.180392, 0.8, 0.94902, 1)
+max_shots = 5
+projectile_scene = ExtResource("2_proj")

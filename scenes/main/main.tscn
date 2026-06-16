@@ -1,0 +1,393 @@
+[gd_scene format=3 uid="uid://co34vwxb1snut"]
+
+[ext_resource type="Script" uid="uid://c7xp6rgtihhbv" path="res://scenes/main/main.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://1e4hokr64gf6" path="res://assets/Map/Background.png" id="3_ow5a4"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="Script" uid="uid://bsn1jqvhm5lgl" path="res://scenes/ui/hud.gd" id="5_hud"]
+[ext_resource type="Script" uid="uid://b0msvoeym2uvq" path="res://scenes/ui/minimap.gd" id="6_minimap"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/normal_enemy.tscn" id="7_normal_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/fast_enemy.tscn" id="8_fast_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/tank_enemy.tscn" id="9_tank_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/altar/experience_altar.tscn" id="10_xp_altar"]
+[ext_resource type="PackedScene" path="res://scenes/altar/card_altar.tscn" id="11_card_altar"]
+[ext_resource type="PackedScene" path="res://scenes/altar/shockwave_altar.tscn" id="12_shock_altar"]
+[ext_resource type="PackedScene" path="res://scenes/altar/speed_boost_altar.tscn" id="13_speed_altar"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_bg"]
+bg_color = Color(0.0784314, 0.0784314, 0.0784314, 0.588235)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_fill"]
+bg_color = Color(0, 0.72549, 1, 1)
+border_width_bottom = 2
+border_color = Color(0, 0.380392, 0.588235, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_effects_bg"]
+bg_color = Color(0.0627451, 0.0627451, 0.0823529, 0.705882)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.235294, 0.235294, 0.27451, 0.4)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_bottom"]
+bg_color = Color(0.0627451, 0.0627451, 0.0823529, 0.862745)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.235294, 0.235294, 0.27451, 0.6)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.392157)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_deck_slot"]
+bg_color = Color(0.117647, 0.117647, 0.156863, 0.588235)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.196078, 0.196078, 0.235294, 0.588235)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cooldown_bg"]
+bg_color = Color(0.0784314, 0.0392157, 0.0392157, 0.882353)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.784314, 0.196078, 0.196078, 0.490196)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_active_bg"]
+bg_color = Color(0.0784314, 0.0784314, 0.0784314, 0.588235)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cooldown_fill"]
+bg_color = Color(0.784314, 0.196078, 0.196078, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_levelup_bg"]
+bg_color = Color(0.0784314, 0.0784314, 0.0980392, 0.960784)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.843137, 0.2, 0.588235)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.490196)
+shadow_size = 15
+
+[sub_resource type="Shader" id="Shader_transition"]
+code = "shader_type canvas_item;
+uniform float progress : hint_range(0.0, 1.0) = 0.0;
+uniform vec4 color : source_color = vec4(0.12, 0.04, 0.18, 1.0);
+uniform float windings : hint_range(1.0, 20.0) = 6.0;
+void fragment() {
+    vec2 uv = UV - vec2(0.5);
+    uv.x *= SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
+    float r = length(uv);
+    float angle = atan(uv.y, uv.x);
+    float angle_normalized = (angle + 3.14159265) / 6.2831853;
+    float spiral_val = r * windings + angle_normalized;
+    float max_val = 1.6 * windings + 1.0;
+    if (spiral_val < progress * max_val) {
+        COLOR = color;
+    } else {
+        COLOR = vec4(0.0, 0.0, 0.0, 0.0);
+    }
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_transition"]
+shader = SubResource("Shader_transition")
+shader_parameter/progress = 0.0
+shader_parameter/color = Color(0.12, 0.04, 0.18, 1)
+shader_parameter/windings = 6.0
+
+[node name="Main" type="Node2D" unique_id=11148123]
+script = ExtResource("1_script")
+normal_enemy_scene = ExtResource("7_normal_enemy")
+fast_enemy_scene = ExtResource("8_fast_enemy")
+tank_enemy_scene = ExtResource("9_tank_enemy")
+experience_altar_scene = ExtResource("10_xp_altar")
+card_altar_scene = ExtResource("11_card_altar")
+shockwave_altar_scene = ExtResource("12_shock_altar")
+speed_boost_altar_scene = ExtResource("13_speed_altar")
+background_modulate = Color(0.76, 1, 0.76, 1)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=290641727]
+texture_repeat = 2
+scale = Vector2(2, 2)
+texture = ExtResource("3_ow5a4")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 10000)
+
+[node name="Player" parent="." unique_id=529052474 instance=ExtResource("3_player")]
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=333700770]
+zoom = Vector2(0.9, 0.9)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=2117765140]
+wait_time = 1.2
+autostart = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1462074918]
+script = ExtResource("5_hud")
+
+[node name="XPBar" type="ProgressBar" parent="HUD" unique_id=1081336904]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 14.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hud_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hud_fill")
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="HUD" unique_id=337792976]
+offset_left = 16.0
+offset_top = 22.0
+offset_right = 150.0
+offset_bottom = 48.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.784314)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 18
+text = "NIVEL: 1"
+
+[node name="ActiveEffectsHUD" type="PanelContainer" parent="HUD" unique_id=1473064959]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -215.0
+offset_right = 200.0
+offset_bottom = -175.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_effects_bg")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/ActiveEffectsHUD" unique_id=1754123334]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="EffectsContainer" type="HBoxContainer" parent="HUD/ActiveEffectsHUD/MarginContainer" unique_id=2122655370]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="CardHUD" type="PanelContainer" parent="HUD" unique_id=1111627692]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -165.0
+offset_right = 400.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_bottom")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/CardHUD" unique_id=1644635199]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/CardHUD/MarginContainer" unique_id=884689125]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="DeckContainer" type="PanelContainer" parent="HUD/CardHUD/MarginContainer/HBoxContainer" unique_id=1034050558]
+custom_minimum_size = Vector2(85, 115)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_deck_slot")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/CardHUD/MarginContainer/HBoxContainer/DeckContainer" unique_id=123840781]
+layout_mode = 2
+alignment = 1
+
+[node name="IconLabel" type="Label" parent="HUD/CardHUD/MarginContainer/HBoxContainer/DeckContainer/VBox" unique_id=316235254]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "🎴"
+horizontal_alignment = 1
+
+[node name="DeckLabel" type="Label" parent="HUD/CardHUD/MarginContainer/HBoxContainer/DeckContainer/VBox" unique_id=772593269]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.705882, 0.784314, 0.901961, 1)
+theme_override_font_sizes/font_size = 11
+text = "MAZO
+9"
+horizontal_alignment = 1
+
+[node name="HandArea" type="Control" parent="HUD/CardHUD/MarginContainer/HBoxContainer" unique_id=312779869]
+custom_minimum_size = Vector2(550, 115)
+layout_mode = 2
+
+[node name="HandContainer" type="HBoxContainer" parent="HUD/CardHUD/MarginContainer/HBoxContainer/HandArea" unique_id=381466808]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CooldownOverlay" type="PanelContainer" parent="HUD/CardHUD/MarginContainer/HBoxContainer/HandArea" unique_id=1273331876]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cooldown_bg")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/CardHUD/MarginContainer/HBoxContainer/HandArea/CooldownOverlay" unique_id=1920092443]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CooldownLabel" type="Label" parent="HUD/CardHUD/MarginContainer/HBoxContainer/HandArea/CooldownOverlay/VBox" unique_id=51638645]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_font_sizes/font_size = 12
+text = "🔄 BARAJANDO DESCARTE... (VULNERABLE)"
+horizontal_alignment = 1
+
+[node name="CooldownBar" type="ProgressBar" parent="HUD/CardHUD/MarginContainer/HBoxContainer/HandArea/CooldownOverlay/VBox" unique_id=893354384]
+custom_minimum_size = Vector2(300, 8)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_active_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_cooldown_fill")
+value = 50.0
+show_percentage = false
+
+[node name="DiscardContainer" type="PanelContainer" parent="HUD/CardHUD/MarginContainer/HBoxContainer" unique_id=216439785]
+custom_minimum_size = Vector2(85, 115)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_deck_slot")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/CardHUD/MarginContainer/HBoxContainer/DiscardContainer" unique_id=1552290070]
+layout_mode = 2
+alignment = 1
+
+[node name="IconLabel" type="Label" parent="HUD/CardHUD/MarginContainer/HBoxContainer/DiscardContainer/VBox" unique_id=937106671]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "🗑️"
+horizontal_alignment = 1
+
+[node name="DiscardLabel" type="Label" parent="HUD/CardHUD/MarginContainer/HBoxContainer/DiscardContainer/VBox" unique_id=1518543510]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.686275, 0.686275, 0.686275, 1)
+theme_override_font_sizes/font_size = 11
+text = "DESCARTE
+0"
+horizontal_alignment = 1
+
+[node name="LevelUpHUD" type="ColorRect" parent="HUD" unique_id=1859630805]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0392157, 0.0392157, 0.0588235, 0.745098)
+
+[node name="PanelContainer" type="PanelContainer" parent="HUD/LevelUpHUD" unique_id=172160873]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -180.0
+offset_right = 250.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_levelup_bg")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/LevelUpHUD/PanelContainer" unique_id=987568263]
+layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Title" type="Label" parent="HUD/LevelUpHUD/PanelContainer/VBox" unique_id=903540161]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0.2, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.490196)
+theme_override_font_sizes/font_size = 24
+text = "¡SUBIDA DE NIVEL!"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="HUD/LevelUpHUD/PanelContainer/VBox" unique_id=1752742077]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 11
+text = "ELIGE UNA NUEVA CARTA PARA TU MAZO
+(Se añadirá a tu pila de descarte)"
+horizontal_alignment = 1
+
+[node name="CardOptionsContainer" type="HBoxContainer" parent="HUD/LevelUpHUD/PanelContainer/VBox" unique_id=1259580967]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Minimap" type="Control" parent="HUD" unique_id=920175737]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 25.0
+offset_top = 75.0
+offset_right = 155.0
+offset_bottom = 205.0
+script = ExtResource("6_minimap")
+
+[node name="TransitionRect" type="ColorRect" parent="HUD" unique_id=1995534975]
+visible = false
+material = SubResource("ShaderMaterial_transition")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Card" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/card.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+card_name = "Bolas Orbitantes"
+element = "Especial"
+damage = 5.0
+duration = 10.0
+attack_rate = 1.0
+projectile_color = Color(0.9, 0.8, 0.1, 1)
+is_continuous = true
+continuous_type = "energy_balls"

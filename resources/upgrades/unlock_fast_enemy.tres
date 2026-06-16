@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MetaUpgrade" format=3]
+
+[ext_resource type="Texture2D" path="res://icon.svg" id="1_pfwy1"]
+[ext_resource type="Script" path="res://resources/meta_upgrade.gd" id="2_8xyaa"]
+
+[resource]
+script = ExtResource("2_8xyaa")
+id = "unlock_fast_enemy"
+name = "Rastreadores Rápidos"
+description = "Habilita la aparición de enemigos Rápidos (Verdes). Otorgan +1 💎 al derrotarlos."
+cost = 15
+icon = ExtResource("1_pfwy1")
+pos = Vector2(480, 360)
+prereqs = Array[String](["hp_1"])

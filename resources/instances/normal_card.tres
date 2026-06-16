@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://dwpam4yogpfhv"]
+
+[ext_resource type="Script" uid="uid://ds8tfh7amtula" path="res://resources/card.gd" id="1_card"]
+[ext_resource type="PackedScene" path="res://scenes/projectile/normal_projectile.tscn" id="2_proj"]
+
+[resource]
+script = ExtResource("1_card")
+card_name = "Disparo Normal"
+damage = 1.5
+duration = 2.5
+attack_rate = 0.35
+max_shots = 7
+projectile_scene = ExtResource("2_proj")

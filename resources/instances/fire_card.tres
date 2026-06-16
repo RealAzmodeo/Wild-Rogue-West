@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://cgko1t17g0o1u"]
+
+[ext_resource type="Script" uid="uid://ds8tfh7amtula" path="res://resources/card.gd" id="1_card"]
+[ext_resource type="PackedScene" path="res://scenes/projectile/fire_projectile.tscn" id="2_proj"]
+
+[resource]
+script = ExtResource("1_card")
+card_name = "Fuego Rápido"
+element = "Fuego"
+damage = 2.5
+duration = 2.5
+attack_rate = 0.28
+projectile_color = Color(0.960784, 0.45098, 0.117647, 1)
+max_shots = 9
+projectile_scene = ExtResource("2_proj")

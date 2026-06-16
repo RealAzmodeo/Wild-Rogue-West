@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MetaUpgrade" format=3]
+
+[ext_resource type="Texture2D" path="res://icon.svg" id="1_s1lck"]
+[ext_resource type="Script" path="res://resources/meta_upgrade.gd" id="2_4w5t7"]
+
+[resource]
+script = ExtResource("2_4w5t7")
+id = "speed_1"
+name = "Paso Ligero"
+description = "Incrementa la velocidad de movimiento base de forma permanente en +20."
+cost = 20
+icon = ExtResource("1_s1lck")
+pos = Vector2(640, 240)
+prereqs = Array[String](["hp_1"])

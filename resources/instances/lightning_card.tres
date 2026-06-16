@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://doto7a2pnnx6d"]
+
+[ext_resource type="Script" uid="uid://ds8tfh7amtula" path="res://resources/card.gd" id="1_card"]
+[ext_resource type="PackedScene" path="res://scenes/projectile/lightning_projectile.tscn" id="2_proj"]
+
+[resource]
+script = ExtResource("1_card")
+card_name = "Chispa Eléctrica"
+element = "Rayo"
+damage = 1.3
+duration = 3.0
+attack_rate = 0.16
+projectile_color = Color(0.960784, 0.85098, 0.117647, 1)
+max_shots = 19
+projectile_scene = ExtResource("2_proj")

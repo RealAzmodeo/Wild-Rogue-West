@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MetaUpgrade" format=3]
+
+[ext_resource type="Texture2D" path="res://icon.svg" id="1_ut5hd"]
+[ext_resource type="Script" path="res://resources/meta_upgrade.gd" id="2_ou0lm"]
+
+[resource]
+script = ExtResource("2_ou0lm")
+id = "unlock_tank_enemy"
+name = "Colosos Acorazados"
+description = "Habilita la aparición de enemigos Tanques (Azules). Otorgan +3 💎 al derrotarlos."
+cost = 30
+icon = ExtResource("1_ut5hd")
+pos = Vector2(320, 360)
+prereqs = Array[String](["unlock_fast_enemy"])

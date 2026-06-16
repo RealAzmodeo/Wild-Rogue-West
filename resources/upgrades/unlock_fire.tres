@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MetaUpgrade" format=3]
+
+[ext_resource type="Texture2D" path="res://icon.svg" id="1_ey0he"]
+[ext_resource type="Script" path="res://resources/meta_upgrade.gd" id="2_baba2"]
+
+[resource]
+script = ExtResource("2_baba2")
+id = "unlock_fire"
+name = "Llama Errante"
+description = "Desbloquea las cartas de elemento Fuego y Hielo para que aparezcan al subir de nivel."
+cost = 25
+icon = ExtResource("1_ey0he")
+pos = Vector2(640, 480)
+prereqs = Array[String](["hp_1"])
